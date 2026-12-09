@@ -90,12 +90,12 @@ export function AiFlightDirectorDrawer() {
       aria-label={t.ai.title}
     >
       <div
-        className="flex h-full w-full max-w-lg flex-col border-l border-sky-500/25 bg-white shadow-2xl dark:bg-[#080D16]"
+        className="flex h-full w-full max-w-lg flex-col border-l border-orange-500/30 bg-white shadow-2xl dark:bg-[#080B10]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-black/10 px-5 py-4 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/40 bg-sky-500/15 text-sky-600 dark:text-sky-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-orange-500/45 bg-orange-500/15 text-orange-600 dark:text-orange-400">
               <Bot className="h-5 w-5" />
             </div>
             <div>
@@ -286,7 +286,7 @@ export function AiFlightDirectorDrawer() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 py-2 font-mono text-xs font-semibold text-white transition hover:bg-sky-500 disabled:opacity-50"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 font-mono text-xs font-semibold text-white transition hover:bg-orange-500 disabled:opacity-50"
             >
               {loading ? (
                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />

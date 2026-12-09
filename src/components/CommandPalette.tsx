@@ -202,11 +202,11 @@ export function CommandPalette() {
       aria-label="Command Palette"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-xl border border-sky-500/30 bg-white shadow-2xl dark:bg-[#0A101B]"
+        className="w-full max-w-xl overflow-hidden rounded-xl border border-orange-500/35 bg-white shadow-2xl dark:bg-[#0B0F15]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-white/10">
-          <Search className="h-4 w-4 text-sky-500" />
+        <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3 dark:border-white/10">
+          <Search className="h-4 w-4 text-orange-500" />
           <input
             ref={inputRef}
             type="text"
@@ -238,10 +238,10 @@ export function CommandPalette() {
                   key={item.id}
                   type="button"
                   onClick={item.onSelect}
-                  className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-sky-500/10 hover:text-sky-700 dark:text-slate-200 dark:hover:text-sky-300"
+                  className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-neutral-700 transition hover:bg-orange-500/10 hover:text-orange-700 dark:text-slate-200 dark:hover:text-orange-300"
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className="h-4 w-4 text-sky-500" />
+                    <Icon className="h-4 w-4 text-orange-500" />
                     <span>{item.label}</span>
                   </span>
                   <span className="font-mono text-[11px] text-slate-400">

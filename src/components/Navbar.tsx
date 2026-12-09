@@ -57,18 +57,18 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-sky-400/15 dark:bg-[#05070B]/88">
+    <header className="sticky top-0 z-40 border-b border-black/10 bg-[#F7F7F5]/90 backdrop-blur-md dark:border-white/10 dark:bg-[#030508]/88">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-400">
+        <Link href="/" className="group flex items-center gap-3">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-orange-500/45 bg-orange-500/12 text-orange-600 dark:text-orange-400">
             <Orbit className="h-5 w-5 transition-transform duration-500 group-hover:rotate-90" />
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
           </div>
           <div className="leading-tight">
-            <div className="font-mono text-xs font-bold tracking-[0.2em] text-slate-900 dark:text-white">
+            <div className="font-display text-xs font-bold tracking-[0.2em] text-[#111318] dark:text-slate-100">
               {t.brand}
             </div>
-            <div className="font-mono text-[10px] tracking-[0.14em] text-slate-500 dark:text-sky-400/80">
+            <div className="font-mono text-[10px] tracking-[0.14em] text-neutral-500 dark:text-orange-400/85">
               {t.brandSub}
             </div>
           </div>
@@ -85,14 +85,14 @@ export function Navbar() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium tracking-wide transition-colors",
                   active
-                    ? "bg-sky-500/15 text-sky-700 ring-1 ring-sky-500/35 dark:text-sky-300"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
+                    ? "bg-orange-500/15 text-orange-700 ring-1 ring-orange-500/40 dark:text-orange-300"
+                    : "text-neutral-600 hover:bg-black/5 hover:text-[#111318] dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span>{item.label}</span>
                 {typeof item.badge === "number" && item.badge > 0 && (
-                  <span className="ml-0.5 rounded-full bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-700 dark:text-sky-300">
+                  <span className="ml-0.5 rounded-full bg-orange-500/20 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-orange-700 dark:text-orange-300">
                     {item.badge}
                   </span>
                 )}
@@ -105,7 +105,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
-            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 px-2.5 py-1.5 font-mono text-[11px] text-slate-600 transition hover:border-sky-400/50 hover:text-sky-600 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-sky-300"
+            className="hidden items-center gap-1.5 rounded-lg border border-black/12 bg-white/80 px-2.5 py-1.5 font-mono text-[11px] text-neutral-600 transition hover:border-orange-500/50 hover:text-orange-600 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-orange-300"
             title="Command Palette (Ctrl/Cmd + K)"
           >
             <Command className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setAiDirectorOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
+            className="flex items-center gap-1.5 rounded-lg border border-orange-500/45 bg-orange-500/12 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-orange-700 transition hover:bg-orange-500/22 dark:text-orange-300"
           >
             <Bot className="h-3.5 w-3.5" />
             <span className="hidden md:inline">{t.actions.aiDirector}</span>
@@ -129,8 +129,8 @@ export function Navbar() {
             className={cn(
               "rounded-lg border p-2 transition",
               audioEnabled
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                : "border-slate-200 text-slate-500 hover:text-slate-900 dark:border-white/10 dark:text-slate-400 dark:hover:text-white"
+                ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                : "border-black/12 text-neutral-500 hover:text-[#111318] dark:border-white/10 dark:text-slate-400 dark:hover:text-white"
             )}
           >
             {audioEnabled ? (
@@ -143,7 +143,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={toggleLocale}
-            className="rounded-lg border border-slate-200 px-2 py-1.5 font-mono text-[11px] font-semibold uppercase text-slate-700 transition hover:border-sky-400/50 dark:border-white/10 dark:text-slate-200"
+            className="rounded-lg border border-black/12 px-2 py-1.5 font-mono text-[11px] font-semibold uppercase text-neutral-700 transition hover:border-orange-500/50 dark:border-white/10 dark:text-slate-200"
             title="Switch Language (EN / FR)"
           >
             {locale}
@@ -153,7 +153,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-sky-400/50 hover:text-sky-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-sky-300"
+            className="rounded-lg border border-black/12 p-2 text-neutral-600 transition hover:border-orange-500/50 hover:text-orange-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-orange-300"
           >
             {theme === "dark" ? (
               <Sun className="h-3.5 w-3.5" />
@@ -165,7 +165,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="rounded-lg border border-slate-200 p-2 text-slate-700 lg:hidden dark:border-white/10 dark:text-slate-200"
+            className="rounded-lg border border-black/12 p-2 text-neutral-700 lg:hidden dark:border-white/10 dark:text-slate-200"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -174,7 +174,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-white/10 dark:bg-[#080C14]">
+        <div className="border-t border-black/10 bg-[#F7F7F5] px-4 py-3 lg:hidden dark:border-white/10 dark:bg-[#070A10]">
           <div className="flex flex-col gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -187,8 +187,8 @@ export function Navbar() {
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium",
                     active
-                      ? "bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                      : "text-slate-700 dark:text-slate-300"
+                      ? "bg-orange-500/15 text-orange-700 dark:text-orange-300"
+                      : "text-neutral-700 dark:text-slate-300"
                   )}
                 >
                   <span className="flex items-center gap-2">
@@ -196,7 +196,7 @@ export function Navbar() {
                     {item.label}
                   </span>
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="rounded-full bg-sky-500/20 px-2 py-0.5 font-mono text-xs text-sky-600 dark:text-sky-300">
+                    <span className="rounded-full bg-orange-500/20 px-2 py-0.5 font-mono text-xs text-orange-700 dark:text-orange-300">
                       {item.badge}
                     </span>
                   )}

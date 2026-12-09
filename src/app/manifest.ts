@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Production aerospace Mission Control platform with 3D orbital tracking, live launchpad GO/NO-GO weather criteria, interactive launch simulator, and AI Flight Director.",
     start_url: "/",
     display: "standalone",
-    background_color: "#05070B",
-    theme_color: "#05070B",
+    background_color: "#030508",
+    theme_color: "#030508",
     orientation: "portrait-primary",
     icons: [
       {

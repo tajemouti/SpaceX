@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Orbitron, Space_Grotesk } from "next/font/google";
 import { AiFlightDirectorDrawer } from "@/components/AiFlightDirectorDrawer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { OrbitalAtmosphere } from "@/components/OrbitalAtmosphere";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { OrbitalProvider } from "@/context/OrbitalContext";
 import "./globals.css";
@@ -11,6 +12,13 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-orbitron",
   display: "swap",
 });
 
@@ -22,8 +30,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#05070B" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F7FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#030508" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F5" },
   ],
 };
 
@@ -55,11 +63,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${spaceGrotesk.variable} ${orbitron.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="telemetry-grid antialiased selection:bg-sky-500/30">
+      <body className="telemetry-grid antialiased selection:bg-orange-500/30">
         <OrbitalProvider>
+          <OrbitalAtmosphere />
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:py-8">

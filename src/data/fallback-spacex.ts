@@ -236,7 +236,7 @@ export const FALLBACK_ROCKETS: RocketSpec[] = [
     reusable: true,
     description:
       "World's first orbital-class reusable rocket. Powered by nine Merlin 1D engines, Falcon 9 is the workhorse of global orbital launch cadence and NASA Commercial Crew flights.",
-    image: "https://farm1.staticflickr.com/929/28787338307_3453a11a77_b.jpg",
+    image: "/images/space/falcon9.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/Falcon_9",
   },
   {
@@ -258,7 +258,7 @@ export const FALLBACK_ROCKETS: RocketSpec[] = [
     reusable: true,
     description:
       "Composed of three Falcon 9 nine-engine cores whose 27 Merlin engines together generate more than 5 million pounds of thrust at liftoff for high-energy GTO and deep-space missions.",
-    image: "https://farm5.staticflickr.com/4599/38583829295_581f34dd84_b.jpg",
+    image: "/images/space/falcon-heavy.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/Falcon_Heavy",
   },
   {
@@ -280,7 +280,7 @@ export const FALLBACK_ROCKETS: RocketSpec[] = [
     reusable: true,
     description:
       "Fully and rapidly reusable two-stage super heavy-lift launch system powered by 33 Raptor engines on Super Heavy and 6 on Starship, engineered for Lunar Artemis and Mars transit.",
-    image: "https://live.staticflickr.com/65535/48954138962_ee541e6755_b.jpg",
+    image: "/images/space/starship-hangar.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/SpaceX_Starship",
   },
   {
@@ -302,7 +302,7 @@ export const FALLBACK_ROCKETS: RocketSpec[] = [
     reusable: false,
     description:
       "SpaceX's trailblazing first orbital launch vehicle and the first privately developed liquid-fueled rocket to reach Earth orbit in September 2008.",
-    image: "https://imgur.com/DaCfMsj.jpg",
+    image: "/images/space/launchpad-pad.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/Falcon_1",
   },
 ];
@@ -321,7 +321,7 @@ export const FALLBACK_DRAGONS: DragonSpec[] = [
     firstFlight: "2019-03-02",
     description:
       "Autonomous spacecraft capable of carrying up to 7 astronauts or pressurized/unpressurized cargo to the International Space Station and free-flying orbital research missions.",
-    image: "https://farm8.staticflickr.com/7647/16581815487_6d56cb32e1_b.jpg",
+    image: "/images/space/crew-dragon.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/SpaceX_Dragon_2",
   },
   {
@@ -337,7 +337,7 @@ export const FALLBACK_DRAGONS: DragonSpec[] = [
     firstFlight: "2010-12-08",
     description:
       "First commercial spacecraft to deliver cargo to the International Space Station and safely return pressurized scientific payloads to Earth.",
-    image: "https://i.imgur.com/9fWdwNv.jpg",
+    image: "/images/space/orbit-satellite.jpg",
     wikipedia: "https://en.wikipedia.org/wiki/SpaceX_Dragon",
   },
 ];

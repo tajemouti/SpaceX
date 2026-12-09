@@ -65,17 +65,16 @@ export function OrbitalGlobe({
         height: width * 2,
         phi: currentPhiRef.current,
         theta: currentThetaRef.current,
-        dark: isDark ? 1 : 0.15,
-        diffuse: isDark ? 1.25 : 1.8,
+        dark: isDark ? 1 : 0.12,
+        diffuse: isDark ? 1.2 : 1.75,
         mapSamples: 14000,
-        mapBrightness: isDark ? 6.5 : 4.2,
-        baseColor: isDark ? [0.08, 0.14, 0.24] : [0.84, 0.9, 0.96],
-        markerColor: [0.22, 0.74, 0.97],
-        glowColor: isDark ? [0.09, 0.32, 0.56] : [0.65, 0.85, 0.98],
+        mapBrightness: isDark ? 6.0 : 4.0,
+        baseColor: isDark ? [0.09, 0.11, 0.15] : [0.88, 0.89, 0.87],
+        markerColor: [0.98, 0.45, 0.09],
+        glowColor: isDark ? [0.24, 0.14, 0.08] : [0.92, 0.85, 0.78],
         markers: [],
         onRender: (state) => {
           const [targetPhi, targetTheta] = focusRef.current;
-          // Smooth angular interpolation toward focused launchpad + gentle drift
           currentPhiRef.current += (targetPhi - currentPhiRef.current) * 0.08;
           currentThetaRef.current += (targetTheta - currentThetaRef.current) * 0.08;
 
@@ -112,12 +111,12 @@ export function OrbitalGlobe({
   return (
     <div className="hud-panel flex flex-col justify-between overflow-hidden p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+        <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">
           <Radio className="h-3.5 w-3.5 animate-pulse" />
           <span>ORBITAL SPHERE // LIVE TRACK</span>
         </div>
         {iss && (
-          <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
+          <div className="flex items-center gap-1.5 rounded-full border border-sky-500/35 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[10px] text-sky-700 dark:text-sky-300">
             <Satellite className="h-3 w-3" />
             <span>
               ISS {iss.latitude.toFixed(1)}°, {iss.longitude.toFixed(1)}°
@@ -135,29 +134,37 @@ export function OrbitalGlobe({
         />
       </div>
 
-      {/* Live ISS Telemetry Strip */}
+      {/* Live ISS Telemetry Strip (Ion Blue strictly for ISS/orbital path indicators) */}
       {iss && (
-        <div className="mb-3 grid grid-cols-4 gap-2 rounded-lg border border-slate-200/80 bg-slate-50/90 p-2.5 font-mono text-[11px] dark:border-white/10 dark:bg-white/5">
+        <div className="mb-3 grid grid-cols-4 gap-2 rounded-lg border border-black/10 bg-black/[0.02] p-2.5 font-mono text-[11px] dark:border-white/10 dark:bg-white/[0.03]">
           <div>
-            <div className="text-[9px] uppercase text-slate-500">ISS ALT</div>
-            <div className="font-bold tabular-nums text-slate-900 dark:text-white">
+            <div className="text-[9px] uppercase text-neutral-500 dark:text-slate-400">
+              ISS ALT
+            </div>
+            <div className="font-bold tabular-nums text-[#111318] dark:text-white">
               {iss.altitudeKm.toFixed(0)} km
             </div>
           </div>
           <div>
-            <div className="text-[9px] uppercase text-slate-500">VEL</div>
-            <div className="font-bold tabular-nums text-slate-900 dark:text-white">
+            <div className="text-[9px] uppercase text-neutral-500 dark:text-slate-400">
+              VEL
+            </div>
+            <div className="font-bold tabular-nums text-[#111318] dark:text-white">
               {Math.round(iss.velocityKmh).toLocaleString()}
             </div>
           </div>
           <div>
-            <div className="text-[9px] uppercase text-slate-500">VIS</div>
-            <div className="font-bold uppercase text-sky-600 dark:text-sky-300">
+            <div className="text-[9px] uppercase text-neutral-500 dark:text-slate-400">
+              VIS
+            </div>
+            <div className="font-bold uppercase text-sky-600 dark:text-sky-400">
               {iss.visibility === "daylight" ? "DAY" : "ECL"}
             </div>
           </div>
           <div>
-            <div className="text-[9px] uppercase text-slate-500">LINK</div>
+            <div className="text-[9px] uppercase text-neutral-500 dark:text-slate-400">
+              LINK
+            </div>
             <div className="font-bold uppercase text-emerald-600 dark:text-emerald-400">
               {iss.source === "live" ? "LIVE" : "KEP"}
             </div>
@@ -165,7 +172,7 @@ export function OrbitalGlobe({
         </div>
       )}
 
-      {/* Launchpad Focus Selectors */}
+      {/* Launchpad Focus Selectors with HUD Radar Sweep Ring on Active Pad */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {launchpads.map((pad) => {
           const active = pad.padId === selectedPadId;
@@ -182,18 +189,23 @@ export function OrbitalGlobe({
               type="button"
               onClick={() => onSelectPad(pad.padId)}
               className={cn(
-                "flex items-center justify-between rounded-lg border px-3 py-2 text-left transition",
+                "relative flex items-center justify-between rounded-lg border px-3 py-2 text-left transition",
                 active
-                  ? "border-sky-500/60 bg-sky-500/15 ring-1 ring-sky-500/30"
-                  : "border-slate-200 bg-slate-50/70 hover:border-sky-400/40 dark:border-white/10 dark:bg-white/5"
+                  ? "border-orange-500/65 bg-orange-500/12 ring-1 ring-orange-500/35"
+                  : "border-black/10 bg-black/[0.02] hover:border-orange-400/45 dark:border-white/10 dark:bg-white/[0.03]"
               )}
             >
               <div className="min-w-0">
-                <div className="flex items-center gap-1 font-mono text-[11px] font-semibold text-slate-900 dark:text-white">
-                  <MapPin className="h-3 w-3 shrink-0 text-sky-500" />
+                <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#111318] dark:text-white">
+                  <span className="relative flex h-3 w-3 shrink-0 items-center justify-center">
+                    {active && (
+                      <span className="animate-radar-ring absolute inline-flex h-full w-full rounded-full border border-orange-500" />
+                    )}
+                    <MapPin className="h-3 w-3 text-orange-500" />
+                  </span>
                   <span className="truncate">{pad.shortName.split(" ")[0]}</span>
                 </div>
-                <div className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+                <div className="truncate text-[10px] text-neutral-500 dark:text-slate-400">
                   {pad.location}
                 </div>
               </div>

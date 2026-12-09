@@ -61,7 +61,6 @@ export default function SimulatorPage() {
     [vehicle, orbit, landingProfile]
   );
 
-  // Enforce compatible Mechazilla default when switching vehicles
   useEffect(() => {
     if (vehicle === "starship" && landingProfile !== "MECHAZILLA") {
       setLandingProfile("MECHAZILLA");
@@ -70,7 +69,6 @@ export default function SimulatorPage() {
     }
   }, [vehicle, landingProfile]);
 
-  // Smooth requestAnimationFrame simulation loop
   useEffect(() => {
     if (!running) {
       telemetrySound.stopRumble();
@@ -104,7 +102,6 @@ export default function SimulatorPage() {
     };
   }, [running, speed]);
 
-  // Optional Web Audio telemetry soundscape cues (only when user explicitly enables audio)
   useEffect(() => {
     if (!audioEnabled || !running) {
       telemetrySound.stopRumble();
@@ -148,7 +145,6 @@ export default function SimulatorPage() {
     lastCountdownSecRef.current = -6;
   };
 
-  // Compute SVG trajectory coordinates (viewBox 0 0 640 260)
   const mapPoint = (downrangeKm: number, altKm: number) => {
     const x = 44 + Math.min(1, downrangeKm / 1900) * 560;
     const y = 224 - Math.min(1, altKm / 360) * 184;
@@ -161,7 +157,6 @@ export default function SimulatorPage() {
     telemetry.boosterAltitudeKm
   );
 
-  // Precompute reference ascent path
   const ascentPathD = useMemo(() => {
     const pts: string[] = [];
     for (let s = 0; s <= SIMULATOR_TOTAL_DURATION_SEC; s += 15) {
@@ -172,7 +167,6 @@ export default function SimulatorPage() {
     return pts.join(" ");
   }, [vehicle, orbit, landingProfile]);
 
-  // Precompute booster return arc
   const boosterPathD = useMemo(() => {
     const pts: string[] = [];
     for (let s = 162; s <= 465; s += 15) {
@@ -188,62 +182,73 @@ export default function SimulatorPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-sky-700 dark:text-sky-300">
-            <Activity className="h-3.5 w-3.5" />
-            <span>{t.simulator.eyebrow}</span>
+      {/* Cinematic Launchpad Banner */}
+      <section className="relative overflow-hidden rounded-2xl border border-black/12 bg-[#070A10] p-6 shadow-xl sm:p-7 dark:border-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/space/launchpad-pad.jpg"
+          alt="Orbital launchpad atmosphere"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030508]/95 via-[#030508]/80 to-[#030508]/60" />
+
+        <div className="relative z-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/45 bg-orange-500/15 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-orange-300">
+              <Activity className="h-3.5 w-3.5" />
+              <span>{t.simulator.eyebrow}</span>
+            </div>
+            <h1 className="font-display mt-3 text-2xl font-bold uppercase tracking-wider text-white sm:text-4xl">
+              {t.simulator.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+              {t.simulator.subtitle}
+            </p>
           </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            {t.simulator.title}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-            {t.simulator.subtitle}
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleAudio}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-semibold transition",
-              audioEnabled
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
-            )}
-          >
-            {audioEnabled ? (
-              <Volume2 className="h-4 w-4" />
-            ) : (
-              <VolumeX className="h-4 w-4" />
-            )}
-            <span>{audioEnabled ? t.actions.audioOn : t.actions.audioOff}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleAudio}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-semibold transition",
+                audioEnabled
+                  ? "border-emerald-500/45 bg-emerald-500/20 text-emerald-300"
+                  : "border-white/20 bg-white/10 text-slate-200 hover:border-orange-400/50"
+              )}
+            >
+              {audioEnabled ? (
+                <Volume2 className="h-4 w-4" />
+              ) : (
+                <VolumeX className="h-4 w-4" />
+              )}
+              <span>{audioEnabled ? t.actions.audioOn : t.actions.audioOff}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() =>
-              openAiDirectorWithContext({
-                vehicleName:
-                  vehicle === "falcon-9"
-                    ? "Falcon 9 Block 5"
-                    : vehicle === "falcon-heavy"
-                      ? "Falcon Heavy"
-                      : "Starship / Super Heavy",
-                missionName: `Simulated ${orbit} Flight (${landingProfile})`,
-                targetOrbit: orbit,
-                padName:
-                  vehicle === "starship"
-                    ? "Starbase Boca Chica"
-                    : "Kennedy Space Center LC-39A",
-              })
-            }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-2 font-mono text-xs font-semibold text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
-          >
-            <Bot className="h-4 w-4" />
-            <span>{t.actions.aiDirector}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() =>
+                openAiDirectorWithContext({
+                  vehicleName:
+                    vehicle === "falcon-9"
+                      ? "Falcon 9 Block 5"
+                      : vehicle === "falcon-heavy"
+                        ? "Falcon Heavy"
+                        : "Starship / Super Heavy",
+                  missionName: `Simulated ${orbit} Flight (${landingProfile})`,
+                  targetOrbit: orbit,
+                  padName:
+                    vehicle === "starship"
+                      ? "Starbase Boca Chica"
+                      : "Kennedy Space Center LC-39A",
+                })
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-orange-500/45 bg-orange-500/15 px-3 py-2 font-mono text-xs font-semibold text-orange-300 transition hover:bg-orange-500/25"
+            >
+              <Bot className="h-4 w-4" />
+              <span>{t.actions.aiDirector}</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -251,7 +256,7 @@ export default function SimulatorPage() {
       <section className="hud-panel p-5">
         <div className="grid gap-4 md:grid-cols-4">
           <div>
-            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:text-slate-400">
               {t.simulator.vehicle}
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -273,8 +278,8 @@ export default function SimulatorPage() {
                   className={cn(
                     "rounded-lg border px-2 py-2 font-mono text-xs font-semibold transition disabled:opacity-50",
                     vehicle === item.id
-                      ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                      : "border-slate-200 text-slate-600 hover:border-sky-400/50 dark:border-white/10 dark:text-slate-300"
+                      ? "border-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300"
+                      : "border-black/12 text-neutral-600 hover:border-orange-400/50 dark:border-white/10 dark:text-slate-300"
                   )}
                 >
                   {item.label}
@@ -284,7 +289,7 @@ export default function SimulatorPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:text-slate-400">
               {t.simulator.orbit}
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -300,8 +305,8 @@ export default function SimulatorPage() {
                   className={cn(
                     "rounded-lg border px-2 py-2 font-mono text-xs font-semibold transition disabled:opacity-50",
                     orbit === o
-                      ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                      : "border-slate-200 text-slate-600 hover:border-sky-400/50 dark:border-white/10 dark:text-slate-300"
+                      ? "border-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300"
+                      : "border-black/12 text-neutral-600 hover:border-orange-400/50 dark:border-white/10 dark:text-slate-300"
                   )}
                 >
                   {o}
@@ -311,7 +316,7 @@ export default function SimulatorPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:text-slate-400">
               {t.simulator.landing}
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -338,8 +343,8 @@ export default function SimulatorPage() {
                     className={cn(
                       "rounded-lg border px-2 py-2 font-mono text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40",
                       landingProfile === lp.id
-                        ? "border-sky-500 bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                        : "border-slate-200 text-slate-600 hover:border-sky-400/50 dark:border-white/10 dark:text-slate-300"
+                        ? "border-orange-500 bg-orange-500/15 text-orange-700 dark:text-orange-300"
+                        : "border-black/12 text-neutral-600 hover:border-orange-400/50 dark:border-white/10 dark:text-slate-300"
                     )}
                   >
                     {lp.label}
@@ -350,7 +355,7 @@ export default function SimulatorPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:text-slate-400">
               {t.simulator.speed}
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -363,7 +368,7 @@ export default function SimulatorPage() {
                     "rounded-lg border px-2 py-2 font-mono text-xs font-semibold transition",
                     speed === mult
                       ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "border-slate-200 text-slate-600 hover:border-sky-400/50 dark:border-white/10 dark:text-slate-300"
+                      : "border-black/12 text-neutral-600 hover:border-orange-400/50 dark:border-white/10 dark:text-slate-300"
                   )}
                 >
                   {mult}x
@@ -373,43 +378,51 @@ export default function SimulatorPage() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleIgniteOrToggle}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white shadow-lg transition",
-                running
-                  ? "bg-amber-600 hover:bg-amber-500"
-                  : "bg-sky-600 hover:bg-sky-500"
+            <div className="relative">
+              {running && (
+                <span
+                  aria-hidden="true"
+                  className="animate-ignition-glow pointer-events-none absolute -inset-1 rounded-lg bg-orange-500/40 blur-md"
+                />
               )}
-            >
-              {running ? (
-                <>
-                  <Pause className="h-4 w-4" />
-                  <span>{t.actions.pause}</span>
-                </>
-              ) : (
-                <>
-                  {elapsedSec > -5 && !telemetry.isComplete ? (
-                    <Play className="h-4 w-4" />
-                  ) : (
-                    <Flame className="h-4 w-4" />
-                  )}
-                  <span>
-                    {elapsedSec > -5 && !telemetry.isComplete
-                      ? t.actions.resume
-                      : t.actions.ignite}
-                  </span>
-                </>
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={handleIgniteOrToggle}
+                className={cn(
+                  "relative inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs font-bold tracking-wider text-white shadow-lg transition",
+                  running
+                    ? "bg-amber-600 hover:bg-amber-500"
+                    : "bg-orange-600 shadow-orange-600/30 hover:bg-orange-500"
+                )}
+              >
+                {running ? (
+                  <>
+                    <Pause className="h-4 w-4" />
+                    <span>{t.actions.pause}</span>
+                  </>
+                ) : (
+                  <>
+                    {elapsedSec > -5 && !telemetry.isComplete ? (
+                      <Play className="h-4 w-4" />
+                    ) : (
+                      <Flame className="h-4 w-4" />
+                    )}
+                    <span>
+                      {elapsedSec > -5 && !telemetry.isComplete
+                        ? t.actions.resume
+                        : t.actions.ignite}
+                    </span>
+                  </>
+                )}
+              </button>
+            </div>
 
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2.5 font-mono text-xs font-semibold text-slate-700 transition hover:border-sky-500/50 dark:border-white/10 dark:text-slate-300"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-black/12 px-3.5 py-2.5 font-mono text-xs font-semibold text-neutral-700 transition hover:border-orange-500/50 dark:border-white/10 dark:text-slate-300"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{t.actions.reset}</span>
@@ -418,14 +431,18 @@ export default function SimulatorPage() {
 
           <div className="flex items-center gap-4 font-mono">
             <div className="text-right">
-              <div className="text-[10px] uppercase text-slate-500">MISSION CLOCK</div>
-              <div className="text-xl font-bold tabular-nums text-sky-600 dark:text-sky-400">
+              <div className="text-[10px] uppercase text-neutral-500 dark:text-slate-400">
+                MISSION CLOCK
+              </div>
+              <div className="text-xl font-bold tabular-nums text-orange-600 dark:text-orange-400">
                 {formatMissionClock(telemetry.elapsedSec)}
               </div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] uppercase text-slate-500">STAGE</div>
-              <div className="text-xl font-bold text-slate-900 dark:text-white">
+              <div className="text-[10px] uppercase text-neutral-500 dark:text-slate-400">
+                STAGE
+              </div>
+              <div className="text-xl font-bold text-[#111318] dark:text-white">
                 S{telemetry.stage}
               </div>
             </div>
@@ -463,13 +480,13 @@ export default function SimulatorPage() {
           },
         ].map((metric) => (
           <div key={metric.label} className="hud-panel p-4">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:text-slate-400">
               <span>{metric.label}</span>
-              <Gauge className="h-3.5 w-3.5 text-sky-500" />
+              <Gauge className="h-3.5 w-3.5 text-orange-500" />
             </div>
-            <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+            <div className="mt-2 font-mono text-2xl font-bold tabular-nums text-[#111318] dark:text-white">
               {metric.value}
-              <span className="ml-1 text-xs font-normal text-slate-500">
+              <span className="ml-1 text-xs font-normal text-neutral-500">
                 {metric.unit}
               </span>
             </div>
@@ -482,24 +499,24 @@ export default function SimulatorPage() {
         <div className="hud-panel p-5 lg:col-span-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">
+              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
                 GUIDANCE & NAVIGATION
               </div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold text-[#111318] dark:text-slate-100">
                 {t.simulator.trajectory}
               </h2>
             </div>
             <div className="flex items-center gap-3 font-mono text-[10px]">
-              <span className="flex items-center gap-1 text-sky-500">
-                <span className="h-2 w-2 rounded-full bg-sky-400" /> Upper Stage
+              <span className="flex items-center gap-1 text-orange-500">
+                <span className="h-2 w-2 rounded-full bg-orange-400" /> Upper Stage
               </span>
-              <span className="flex items-center gap-1 text-amber-500">
-                <span className="h-2 w-2 rounded-full bg-amber-400" /> Booster Recovery
+              <span className="flex items-center gap-1 text-sky-500">
+                <span className="h-2 w-2 rounded-full bg-sky-400" /> Booster Recovery
               </span>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-950 p-2 dark:border-white/10">
+          <div className="overflow-hidden rounded-lg border border-black/15 bg-[#04060A] p-2 dark:border-white/10">
             <svg
               viewBox="0 0 640 260"
               className="h-64 w-full"
@@ -508,17 +525,16 @@ export default function SimulatorPage() {
             >
               <defs>
                 <linearGradient id="earthCurve" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#020617" stopOpacity="0.95" />
+                  <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#030508" stopOpacity="0.98" />
                 </linearGradient>
                 <linearGradient id="atmoLine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.05" />
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.06" />
                   <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.05" />
+                  <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.06" />
                 </linearGradient>
               </defs>
 
-              {/* Karman line (100 km) */}
               <line
                 x1="20"
                 y1="173"
@@ -533,19 +549,17 @@ export default function SimulatorPage() {
                 fill="#38bdf8"
                 fontSize="9"
                 fontFamily="monospace"
-                opacity="0.7"
+                opacity="0.75"
               >
                 KARMAN LINE 100 KM
               </text>
 
-              {/* Earth horizon */}
               <path
                 d="M0,228 Q320,210 640,236 L640,260 L0,260 Z"
                 fill="url(#earthCurve)"
               />
 
-              {/* Launchpad & Landing Zone markers */}
-              <circle cx="44" cy="224" r="4" fill="#38bdf8" />
+              <circle cx="44" cy="224" r="4" fill="#f97316" />
               <text
                 x="28"
                 y="246"
@@ -562,49 +576,47 @@ export default function SimulatorPage() {
                 width="16"
                 height="4"
                 rx="1"
-                fill="#fbbf24"
+                fill="#10b981"
               />
               <text
                 x={landingZoneX - 16}
                 y="246"
-                fill="#fbbf24"
+                fill="#10b981"
                 fontSize="9"
                 fontFamily="monospace"
               >
                 {landingProfile}
               </text>
 
-              {/* Reference trajectories */}
               <path
                 d={ascentPathD}
                 fill="none"
-                stroke="#38bdf8"
-                strokeOpacity="0.28"
+                stroke="#f97316"
+                strokeOpacity="0.35"
                 strokeWidth="2"
                 strokeDasharray="5 4"
               />
               <path
                 d={boosterPathD}
                 fill="none"
-                stroke="#fbbf24"
-                strokeOpacity="0.32"
+                stroke="#38bdf8"
+                strokeOpacity="0.35"
                 strokeWidth="1.8"
                 strokeDasharray="3 4"
               />
 
-              {/* Live Booster Marker (visible after stage sep) */}
               {telemetry.elapsedSec >= 162 && (
                 <g>
                   <circle
                     cx={boosterPos.x}
                     cy={boosterPos.y}
                     r="5.5"
-                    fill={telemetry.boosterLanded ? "#34d399" : "#fbbf24"}
+                    fill={telemetry.boosterLanded ? "#10b981" : "#38bdf8"}
                   />
                   <text
                     x={boosterPos.x + 8}
                     y={boosterPos.y + 3}
-                    fill={telemetry.boosterLanded ? "#34d399" : "#fbbf24"}
+                    fill={telemetry.boosterLanded ? "#10b981" : "#38bdf8"}
                     fontSize="9"
                     fontFamily="monospace"
                   >
@@ -615,20 +627,19 @@ export default function SimulatorPage() {
                 </g>
               )}
 
-              {/* Live Upper Stage / Full Stack Marker */}
               <g>
                 <circle
                   cx={upperPos.x}
                   cy={upperPos.y}
-                  r="7"
-                  fill="#38bdf8"
-                  opacity="0.25"
+                  r="8"
+                  fill="#f97316"
+                  opacity="0.28"
                 />
-                <circle cx={upperPos.x} cy={upperPos.y} r="4.5" fill="#38bdf8" />
+                <circle cx={upperPos.x} cy={upperPos.y} r="4.5" fill="#fb923c" />
                 <text
                   x={Math.min(upperPos.x + 10, 520)}
                   y={Math.max(upperPos.y - 8, 18)}
-                  fill="#e0f2fe"
+                  fill="#f8fafc"
                   fontSize="10"
                   fontFamily="monospace"
                   fontWeight="bold"
@@ -640,11 +651,11 @@ export default function SimulatorPage() {
             </svg>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/5">
-            <div className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-300">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-black/10 bg-black/[0.02] px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.03]">
+            <div className="font-mono text-xs font-semibold text-orange-600 dark:text-orange-400">
               {telemetry.currentMilestone.code} · {telemetry.currentMilestone.label}
             </div>
-            <div className="font-mono text-xs tabular-nums text-slate-500">
+            <div className="font-mono text-xs tabular-nums text-neutral-500">
               {telemetry.progressPct}%
             </div>
           </div>
@@ -652,10 +663,10 @@ export default function SimulatorPage() {
 
         {/* Mission Event Log */}
         <div className="hud-panel p-5 lg:col-span-4">
-          <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">
+          <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
             FLIGHT TIMELINE
           </div>
-          <h2 className="mb-4 text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="mb-4 text-base font-bold text-[#111318] dark:text-slate-100">
             {t.simulator.eventLog}
           </h2>
 
@@ -669,24 +680,24 @@ export default function SimulatorPage() {
                   className={cn(
                     "rounded-lg border px-3 py-2.5 transition",
                     isCurrent
-                      ? "border-sky-500/60 bg-sky-500/15"
+                      ? "border-orange-500/60 bg-orange-500/12"
                       : reached
-                        ? "border-emerald-500/30 bg-emerald-500/5"
-                        : "border-slate-200/80 opacity-60 dark:border-white/10"
+                        ? "border-emerald-500/35 bg-emerald-500/5"
+                        : "border-black/10 opacity-60 dark:border-white/10"
                   )}
                 >
                   <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span className="font-bold text-slate-900 dark:text-white">
+                    <span className="font-bold text-[#111318] dark:text-white">
                       {m.code}
                     </span>
                     {reached && (
                       <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                     )}
                   </div>
-                  <div className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <div className="mt-0.5 text-xs font-semibold text-neutral-800 dark:text-slate-100">
                     {m.label}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="mt-0.5 text-[11px] text-neutral-500 dark:text-slate-400">
                     {m.description}
                   </div>
                 </li>

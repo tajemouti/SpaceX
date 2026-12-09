@@ -76,27 +76,38 @@ export default function MissionsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-sky-700 dark:text-sky-300">
-            <Compass className="h-3.5 w-3.5" />
-            <span>{t.missions.eyebrow}</span>
-          </div>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            {t.missions.title}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-            {t.missions.subtitle}
-          </p>
-        </div>
+      {/* Cinematic Orbital Horizon Banner */}
+      <section className="relative overflow-hidden rounded-2xl border border-black/12 bg-[#070A10] p-6 shadow-xl sm:p-7 dark:border-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/space/orbit-satellite.jpg"
+          alt="Earth orbital horizon and spacecraft"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#030508]/95 via-[#030508]/80 to-[#030508]/55" />
 
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-sky-700 dark:text-sky-300">
-            FEED: {source.toUpperCase()}
-          </span>
-          <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-700 dark:text-emerald-300">
-            JOINED: {joinedMissionIds.length}
-          </span>
+        <div className="relative z-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/45 bg-orange-500/15 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-orange-300">
+              <Compass className="h-3.5 w-3.5" />
+              <span>{t.missions.eyebrow}</span>
+            </div>
+            <h1 className="font-display mt-3 text-2xl font-bold uppercase tracking-wider text-white sm:text-4xl">
+              {t.missions.title}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+              {t.missions.subtitle}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <span className="rounded-lg border border-orange-500/40 bg-orange-500/15 px-3 py-1.5 text-orange-300">
+              FEED: {source.toUpperCase()}
+            </span>
+            <span className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-emerald-300">
+              JOINED: {joinedMissionIds.length}
+            </span>
+          </div>
         </div>
       </section>
 
@@ -111,8 +122,8 @@ export default function MissionsPage() {
               className={cn(
                 "rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition",
                 category === cat
-                  ? "border-sky-500 bg-sky-600 text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-sky-400/50 dark:border-white/10 dark:bg-[#0B1019] dark:text-slate-300"
+                  ? "border-orange-500 bg-orange-600 text-white"
+                  : "border-black/12 bg-white text-neutral-600 hover:border-orange-400/50 dark:border-white/10 dark:bg-[#0B0F15] dark:text-slate-300"
               )}
             >
               {cat === "ALL" ? t.missions.allCategories : cat}
@@ -121,13 +132,13 @@ export default function MissionsPage() {
         </div>
 
         <div className="relative w-full lg:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.missions.searchPlaceholder}
-            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-white/10 dark:bg-[#0B1019] dark:text-white"
+            className="w-full rounded-lg border border-black/12 bg-white py-2 pl-9 pr-3 text-xs text-[#111318] focus:border-orange-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F15] dark:text-white"
           />
         </div>
       </section>
@@ -145,12 +156,14 @@ export default function MissionsPage() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
-                      <span className="rounded bg-sky-500/15 px-2 py-0.5 font-bold text-sky-700 dark:text-sky-300">
+                      <span className="rounded bg-orange-500/15 px-2 py-0.5 font-bold text-orange-700 dark:text-orange-300">
                         {mission.category}
                       </span>
-                      <span className="text-slate-500">{mission.launchWindow}</span>
+                      <span className="text-neutral-500 dark:text-slate-400">
+                        {mission.launchWindow}
+                      </span>
                     </div>
-                    <h2 className="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">
+                    <h2 className="mt-1.5 text-lg font-bold text-[#111318] dark:text-slate-100">
                       {mission.name}
                     </h2>
                   </div>
@@ -160,24 +173,24 @@ export default function MissionsPage() {
                       "rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase",
                       joined
                         ? "bg-emerald-500/20 text-emerald-700 ring-1 ring-emerald-500/40 dark:text-emerald-300"
-                        : "bg-slate-200/80 text-slate-600 dark:bg-white/10 dark:text-slate-400"
+                        : "bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-slate-400"
                     )}
                   >
                     {joined ? t.actions.activeMember : t.actions.notMember}
                   </span>
                 </div>
 
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2.5 text-xs leading-relaxed text-neutral-600 dark:text-slate-300">
                   {mission.description}
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[11px] text-neutral-600 dark:text-slate-300">
                   <div className="flex items-center gap-1.5">
-                    <Rocket className="h-3.5 w-3.5 text-sky-500" />
+                    <Rocket className="h-3.5 w-3.5 text-orange-500" />
                     <span className="truncate">{mission.vehicle}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-sky-500" />
+                    <MapPin className="h-3.5 w-3.5 text-orange-500" />
                     <span className="truncate">{mission.launchSite}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -185,7 +198,7 @@ export default function MissionsPage() {
                     <span className="truncate">{mission.targetOrbit}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Users className="h-3.5 w-3.5 text-sky-500" />
+                    <Users className="h-3.5 w-3.5 text-orange-500" />
                     <span>
                       {mission.crewSlots > 0
                         ? `${mission.crewSlots} Crew`
@@ -195,7 +208,7 @@ export default function MissionsPage() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-200 pt-3.5 dark:border-white/10">
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-black/10 pt-3.5 dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => toggleMissionJoin(mission.id)}
@@ -203,7 +216,7 @@ export default function MissionsPage() {
                     "inline-flex items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold transition",
                     joined
                       ? "border border-rose-500/40 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-300"
-                      : "bg-sky-600 text-white hover:bg-sky-500"
+                      : "bg-orange-600 text-white hover:bg-orange-500"
                   )}
                 >
                   {joined && <CheckCircle2 className="h-3.5 w-3.5" />}
@@ -222,7 +235,7 @@ export default function MissionsPage() {
                       padName: mission.launchSite,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 font-mono text-[11px] text-slate-600 transition hover:border-sky-500/40 hover:text-sky-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-sky-300"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-black/12 px-3 py-2 font-mono text-[11px] text-neutral-600 transition hover:border-orange-500/45 hover:text-orange-600 dark:border-white/10 dark:text-slate-300 dark:hover:text-orange-300"
                 >
                   <Bot className="h-3.5 w-3.5" />
                   <span>AI Brief</span>

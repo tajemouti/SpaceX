@@ -87,8 +87,13 @@ export async function GET() {
           reusable: !r.name.includes("Falcon 1"),
           description: r.description,
           image:
-            r.flickr_images?.[0] ??
-            FALLBACK_ROCKETS[0].image,
+            slug.includes("starship")
+              ? "/images/space/starship-hangar.jpg"
+              : slug.includes("heavy")
+                ? "/images/space/falcon-heavy.jpg"
+                : slug.includes("falcon-1")
+                  ? "/images/space/launchpad-pad.jpg"
+                  : "/images/space/falcon9.jpg",
           wikipedia: r.wikipedia,
         };
       });
@@ -108,7 +113,10 @@ export async function GET() {
         returnPayloadKg: d.return_payload_mass?.kg ?? 3000,
         firstFlight: d.first_flight ?? "2019-03-02",
         description: d.description,
-        image: d.flickr_images?.[0] ?? FALLBACK_DRAGONS[0].image,
+        image:
+          d.crew_capacity > 0
+            ? "/images/space/crew-dragon.jpg"
+            : "/images/space/orbit-satellite.jpg",
         wikipedia: d.wikipedia,
       }));
     }

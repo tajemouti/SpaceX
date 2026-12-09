@@ -118,26 +118,26 @@ export function PwaInstallButton() {
         <div
           role="dialog"
           aria-label={copy.title}
-          className="absolute bottom-full right-0 z-50 mb-2 w-72 rounded-xl border border-sky-500/35 bg-white p-3.5 text-left shadow-2xl dark:bg-[#0B1220]"
+          className="absolute bottom-full right-0 z-50 mb-2 w-72 rounded-xl border border-orange-500/40 bg-white p-3.5 text-left shadow-2xl dark:bg-[#0B0F15]"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2 dark:border-white/10">
-            <span className="flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wider text-sky-700 dark:text-sky-300">
+          <div className="flex items-center justify-between gap-2 border-b border-black/10 pb-2 dark:border-white/10">
+            <span className="flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wider text-orange-600 dark:text-orange-400">
               <Smartphone className="h-3.5 w-3.5" />
               {copy.title}
             </span>
             <button
               type="button"
               onClick={() => setPopoverOpen(false)}
-              className="rounded p-0.5 text-slate-400 transition hover:text-slate-700 dark:hover:text-white"
+              className="rounded p-0.5 text-neutral-400 transition hover:text-neutral-700 dark:hover:text-white"
               aria-label="Close install instructions"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="mt-2.5 space-y-2 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+          <div className="mt-2.5 space-y-2 text-[11px] leading-relaxed text-neutral-600 dark:text-slate-300">
             <p className="flex items-start gap-2">
-              <Share className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-500" />
+              <Share className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-500" />
               <span>{copy.iosStep}</span>
             </p>
             <p className="flex items-start gap-2">
@@ -146,7 +146,7 @@ export function PwaInstallButton() {
             </p>
           </div>
 
-          <div className="mt-2.5 border-t border-slate-200 pt-2 font-mono text-[10px] text-slate-400 dark:border-white/10">
+          <div className="mt-2.5 border-t border-black/10 pt-2 font-mono text-[10px] text-neutral-500 dark:border-white/10 dark:text-slate-400">
             {copy.installedHint}
           </div>
         </div>
@@ -155,7 +155,7 @@ export function PwaInstallButton() {
       <button
         type="button"
         onClick={handleClick}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-orange-500/45 bg-orange-500/12 px-3 py-1.5 font-mono text-xs font-semibold text-orange-700 transition hover:bg-orange-500/22 dark:text-orange-300"
       >
         <Download className="h-3.5 w-3.5" />
         <span>{copy.button}</span>

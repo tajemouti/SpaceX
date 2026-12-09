@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SpaceX Orbital OS">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1324" />
-      <stop offset="100%" stop-color="#05070B" />
+      <stop offset="0%" stop-color="#0E131B" />
+      <stop offset="100%" stop-color="#030508" />
     </linearGradient>
     <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284C7" />
-      <stop offset="55%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#34D399" />
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="55%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#FDE68A" />
     </linearGradient>
     <linearGradient id="shipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F8FAFC" />
-      <stop offset="100%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
     </linearGradient>
   </defs>
 
   <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
-  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="10" />
+  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="#F97316" stroke-opacity="0.32" stroke-width="10" />
 
-  <circle cx="256" cy="272" r="112" fill="#0F1C33" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="10" />
-  <path d="M168 248 A112 112 0 0 1 344 248" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="8" />
+  <circle cx="256" cy="272" r="112" fill="#111722" stroke="#E2E8F0" stroke-opacity="0.28" stroke-width="10" />
+  <path d="M168 248 A112 112 0 0 1 344 248" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="8" />
 
   <path
     d="M80 376 C144 192, 272 120, 440 104"
@@ -33,8 +33,8 @@
     d="M416 96 L336 124 L378 142 L388 186 Z"
     fill="url(#shipGrad)"
   />
-  <circle cx="420" cy="96" r="16" fill="#34D399" />
+  <circle cx="420" cy="96" r="16" fill="#F97316" />
 
-  <path d="M72 112 V72 H112" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round" />
-  <path d="M440 400 V440 H400" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round" />
+  <path d="M72 112 V72 H112" fill="none" stroke="#F97316" stroke-opacity="0.65" stroke-width="10" stroke-linecap="round" />
+  <path d="M440 400 V440 H400" fill="none" stroke="#F97316" stroke-opacity="0.65" stroke-width="10" stroke-linecap="round" />
 </svg>

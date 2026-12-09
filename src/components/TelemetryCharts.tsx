@@ -19,7 +19,7 @@ export function LaunchCadenceChart({ data }: { data: YearlyCadence[] }) {
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.18)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" />
           <XAxis
             dataKey="year"
             tick={{ fontSize: 11, fill: "#94a3b8" }}
@@ -36,15 +36,15 @@ export function LaunchCadenceChart({ data }: { data: YearlyCadence[] }) {
             yAxisId="right"
             orientation="right"
             domain={[90, 100]}
-            tick={{ fontSize: 11, fill: "#34d399" }}
+            tick={{ fontSize: 11, fill: "#10b981" }}
             axisLine={false}
             tickLine={false}
             unit="%"
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0b1220",
-              border: "1px solid rgba(56,189,248,0.3)",
+              backgroundColor: "#0b0f15",
+              border: "1px solid rgba(249,115,22,0.35)",
               borderRadius: "8px",
               fontSize: "12px",
               color: "#f8fafc",
@@ -55,14 +55,14 @@ export function LaunchCadenceChart({ data }: { data: YearlyCadence[] }) {
             yAxisId="left"
             dataKey="launches"
             name="Orbital Launches"
-            fill="#38bdf8"
+            fill="#f97316"
             radius={[4, 4, 0, 0]}
           />
           <Bar
             yAxisId="left"
             dataKey="landings"
             name="Booster Landings"
-            fill="#0284c7"
+            fill="#94a3b8"
             radius={[4, 4, 0, 0]}
           />
           <Line
@@ -70,7 +70,7 @@ export function LaunchCadenceChart({ data }: { data: YearlyCadence[] }) {
             type="monotone"
             dataKey="successRate"
             name="Success Rate %"
-            stroke="#34d399"
+            stroke="#10b981"
             strokeWidth={2.5}
             dot={{ r: 3 }}
           />
@@ -94,7 +94,7 @@ export function PayloadComparisonChart({ rockets }: { rockets: RocketSpec[] }) {
     <div className="h-72 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.18)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" />
           <XAxis
             dataKey="name"
             tick={{ fontSize: 11, fill: "#94a3b8" }}
@@ -109,8 +109,8 @@ export function PayloadComparisonChart({ rockets }: { rockets: RocketSpec[] }) {
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0b1220",
-              border: "1px solid rgba(56,189,248,0.3)",
+              backgroundColor: "#0b0f15",
+              border: "1px solid rgba(249,115,22,0.35)",
               borderRadius: "8px",
               fontSize: "12px",
               color: "#f8fafc",
@@ -119,8 +119,8 @@ export function PayloadComparisonChart({ rockets }: { rockets: RocketSpec[] }) {
           />
           <Legend wrapperStyle={{ fontSize: "11px" }} />
           <Bar dataKey="LEO" name="LEO (t)" fill="#38bdf8" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="GTO" name="GTO (t)" fill="#818cf8" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="Mars" name="Mars (t)" fill="#fb923c" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="GTO" name="GTO (t)" fill="#94a3b8" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="Mars" name="Mars (t)" fill="#f97316" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
