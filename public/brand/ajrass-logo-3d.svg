@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="144" height="144" role="img" aria-label="Ajrass Tajemouti 3D Brand Logo">
+  <title>Ajrass Tajemouti</title>
+  <defs>
+    <!-- Source monogram path normalized to center at (120, 108) -->
+    <g id="aj-mark" transform="translate(-86.3, -46.5) scale(0.105)">
+      <path d="M2554.08,742.13c-6.77,4.02-13.26,9.27-18.79,16.04c-12.02,21.3-14.8,54.96-14.8,75.02v927.63h1.24c0,20.09-1.24,38.92-4.02,57.74c-18.79,156.83-112.49,262.69-215.46,320.43c-1.2,1.24-2.75,1.24-3.98,2.78c0,0,0,0-1.24,0c-12.02,6.8-24.04,13.26-36.07,18.82c-2.78,0-4.02,1.24-6.8,2.78c0,0,0,0-1.2,0c-41.63,17.28-82.92,28.1-120.53,30.88c-14.8,1.24-29.61,1.24-45.61,1.24c-115,0-225.05-44.17-306.42-127.5c-81.68-81.82-126.98-190.46-126.98-306.86c0-116.68,45.61-225.32,126.98-306.83c73.68-75.02,171.4-119.15,274.34-125.95l-177.85-449.48c0,0-322.42,827.03-323.97,831.01c-1.24,4.02-2.75,9.27-2.75,13.29c0,13.26,6.77,18.82,14.77,24.08h-76.11c9.24-6.8,18.79-13.29,25.59-22.84c8-9.27,14.77-20.06,20.02-30.88l14.8-36.1l365.26-932.58h4.02c0,0,361.24,910.01,364.02,914.03c6.8,17.31,14.8,34.9,24.04,53.72c13.26,28.1,32.05,44.14,58.87,54.96h-169.85c5.26-6.8,9.27-14.8,9.27-26.86c0-16.04-16.04-60.21-16.04-60.21l-116.51-292.33c-226.25,8.04-406.88,164.87-406.88,392.66c0,233.39,188.64,423.54,421.65,423.54c14.8,0,28.06-1.24,41.63-2.78c98.96-14.8,295.91-97.86,295.91-410.25V837.51c0-9.27,0-26.86-2.78-42.9c-1.24-14.84-5.22-33.66-16.01-42.9c-4.02-4.02-8.04-6.8-12.02-9.27h160.27V742.13z" />
+    </g>
+
+    <!-- Metallic Cyan Front Face Gradient -->
+    <linearGradient id="frontFaceGrad" x1="15%" y1="5%" x2="88%" y2="95%">
+      <stop offset="0%" stop-color="#8be9fd" />
+      <stop offset="28%" stop-color="#38bdf8" />
+      <stop offset="62%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+
+    <!-- Specular Sheen Overlay Gradient -->
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="35%" stop-color="#e0f2fe" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Crisp Rim Bevel Gradient -->
+    <linearGradient id="bevelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#36a8ca" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.85" />
+    </linearGradient>
+
+    <!-- Extrusion Depth Gradients -->
+    <linearGradient id="depthDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e" />
+      <stop offset="100%" stop-color="#082f49" />
+    </linearGradient>
+
+    <linearGradient id="depthMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#075985" />
+    </linearGradient>
+
+    <linearGradient id="depthLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Ambient Halo Behind Logo -->
+    <radialGradient id="ambientGlow" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+      <stop offset="58%" stop-color="#0ea5e9" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Floating Floor Shadow -->
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#0c4a6e" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .float-stage {
+      transform-origin: 120px 108px;
+      animation: logoFloat 4.2s ease-in-out infinite;
+    }
+
+    .spin-3d {
+      transform-origin: 120px 108px;
+      animation: spinY360 7.2s linear infinite;
+    }
+
+    .extrude-far {
+      transform-origin: 120px 108px;
+      animation: shiftFar 7.2s linear infinite;
+    }
+
+    .extrude-mid {
+      transform-origin: 120px 108px;
+      animation: shiftMid 7.2s linear infinite;
+    }
+
+    .extrude-near {
+      transform-origin: 120px 108px;
+      animation: shiftNear 7.2s linear infinite;
+    }
+
+    .sheen-pulse {
+      animation: sheenSweep 3.6s ease-in-out infinite;
+    }
+
+    .shadow-pulse {
+      transform-origin: 120px 210px;
+      animation: shadowBreathe 7.2s linear infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes spinY360 {
+      0% {
+        transform: perspective(680px) rotateY(0deg);
+      }
+      25% {
+        transform: perspective(680px) rotateY(90deg);
+      }
+      50% {
+        transform: perspective(680px) rotateY(180deg);
+      }
+      75% {
+        transform: perspective(680px) rotateY(270deg);
+      }
+      100% {
+        transform: perspective(680px) rotateY(360deg);
+      }
+    }
+
+    @keyframes shiftFar {
+      0% { transform: translate(7px, 4px); }
+      25% { transform: translate(0px, 4px); }
+      50% { transform: translate(-7px, 4px); }
+      75% { transform: translate(0px, 4px); }
+      100% { transform: translate(7px, 4px); }
+    }
+
+    @keyframes shiftMid {
+      0% { transform: translate(4.5px, 2.5px); }
+      25% { transform: translate(0px, 2.5px); }
+      50% { transform: translate(-4.5px, 2.5px); }
+      75% { transform: translate(0px, 2.5px); }
+      100% { transform: translate(4.5px, 2.5px); }
+    }
+
+    @keyframes shiftNear {
+      0% { transform: translate(2px, 1.2px); }
+      25% { transform: translate(0px, 1.2px); }
+      50% { transform: translate(-2px, 1.2px); }
+      75% { transform: translate(0px, 1.2px); }
+      100% { transform: translate(2px, 1.2px); }
+    }
+
+    @keyframes sheenSweep {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+    }
+
+    @keyframes shadowBreathe {
+      0% { transform: scaleX(1) scaleY(1); opacity: 0.9; }
+      25% { transform: scaleX(0.38) scaleY(0.82); opacity: 0.5; }
+      50% { transform: scaleX(1) scaleY(1); opacity: 0.9; }
+      75% { transform: scaleX(0.38) scaleY(0.82); opacity: 0.5; }
+      100% { transform: scaleX(1) scaleY(1); opacity: 0.9; }
+    }
+  </style>
+
+  <!-- Subtle Ambient Aura -->
+  <circle cx="120" cy="108" r="96" fill="url(#ambientGlow)" />
+
+  <!-- Floating Ground Shadow -->
+  <ellipse class="shadow-pulse" cx="120" cy="210" rx="58" ry="11" fill="url(#floorShadow)" />
+
+  <!-- 3D Extruded Rotating Monogram -->
+  <g class="float-stage">
+    <g class="spin-3d">
+      <!-- Deepest metallic extrusion layer -->
+      <g class="extrude-far" opacity="0.95">
+        <use href="#aj-mark" fill="url(#depthDark)" />
+      </g>
+
+      <!-- Mid metallic extrusion layer -->
+      <g class="extrude-mid" opacity="0.96">
+        <use href="#aj-mark" fill="url(#depthMid)" />
+      </g>
+
+      <!-- Near metallic extrusion layer -->
+      <g class="extrude-near" opacity="0.98">
+        <use href="#aj-mark" fill="url(#depthLight)" />
+      </g>
+
+      <!-- Primary Front Face with Glow + Bevel -->
+      <g filter="url(#softGlow)">
+        <use href="#aj-mark" fill="url(#frontFaceGrad)" stroke="url(#bevelGrad)" stroke-width="14" stroke-linejoin="round" />
+      </g>
+
+      <!-- Specular Metallic Sheen Overlay -->
+      <g class="sheen-pulse">
+        <use href="#aj-mark" fill="url(#sheenGrad)" />
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SpaceX Orbital OS">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324" />
+      <stop offset="100%" stop-color="#05070B" />
+    </linearGradient>
+    <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="shipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#bgGrad)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Planet Core -->
+  <circle cx="32" cy="34" r="14" fill="#0F1C33" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.5" />
+  <path d="M21 31 A14 14 0 0 1 43 31" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.2" />
+
+  <!-- Sweeping Orbital Trajectory Arc -->
+  <path
+    d="M10 47 C18 24, 34 15, 55 13"
+    fill="none"
+    stroke="url(#arcGrad)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Spacecraft / Orbital Star Glyph -->
+  <path
+    d="M52 12 L42 15.5 L47.2 17.8 L48.5 23.2 Z"
+    fill="url(#shipGrad)"
+  />
+  <circle cx="52.5" cy="12" r="2.2" fill="#34D399" />
+
+  <!-- Telemetry Corner Ticks -->
+  <path d="M9 14 V9 H14" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M55 50 V55 H50" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+</svg>
