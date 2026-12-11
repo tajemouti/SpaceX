@@ -29,13 +29,13 @@ export function CountdownHud({ targetIso, label = "T-MINUS" }: CountdownHudProps
   ];
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden rounded-xl">
       <div
         aria-hidden="true"
-        className="animate-ignition-glow pointer-events-none absolute -inset-x-2 -inset-y-1 rounded-xl bg-orange-500/8 blur-xl dark:bg-orange-500/12"
+        className="animate-ignition-glow pointer-events-none absolute inset-0 rounded-xl bg-orange-500/8 blur-xl dark:bg-orange-500/12"
       />
       <div className="relative">
-        <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-orange-600 dark:text-orange-400">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
           <span>{label}</span>
           <span>{parts.isPast ? "MISSION ELAPSED" : "WINDOW LOCKED"}</span>
         </div>
@@ -43,9 +43,9 @@ export function CountdownHud({ targetIso, label = "T-MINUS" }: CountdownHudProps
           {cells.map((cell) => (
             <div
               key={cell.unit}
-              className="rounded-lg border border-black/12 bg-white/90 px-2 py-2.5 text-center dark:border-orange-500/25 dark:bg-[#0D121B]"
+              className="min-w-0 rounded-lg border border-black/12 bg-white/90 px-1.5 py-2.5 text-center sm:px-2 dark:border-orange-500/25 dark:bg-[#0D121B]"
             >
-              <div className="font-mono text-2xl font-bold tabular-nums tracking-tight text-[#111318] sm:text-3xl dark:text-slate-100">
+              <div className="font-mono text-xl font-bold tabular-nums tracking-tight text-[#111318] sm:text-3xl dark:text-slate-100">
                 {cell.value}
               </div>
               <div className="mt-0.5 font-mono text-[10px] tracking-widest text-neutral-500 dark:text-slate-400">

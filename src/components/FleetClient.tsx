@@ -476,8 +476,8 @@ export function FleetClient({ initialFleet }: { initialFleet: FleetResponse }) {
             </div>
           </div>
 
-          <div className="hud-panel overflow-hidden">
-            <div className="overflow-x-auto">
+          <div className="hud-panel min-w-0 overflow-hidden">
+            <div className="w-full max-w-full overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-black/10 bg-black/[0.02] font-mono text-[10px] uppercase tracking-wider text-neutral-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400">
                   <tr>
@@ -540,7 +540,7 @@ export function FleetClient({ initialFleet }: { initialFleet: FleetResponse }) {
       {/* TAB 3: CUSTOM MISSION DESIGNER & PAYLOAD-TO-ORBIT CALCULATOR */}
       {activeTab === "designer" && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="hud-panel space-y-5 p-5 lg:col-span-5">
+          <div className="hud-panel min-w-0 space-y-5 p-5 lg:col-span-5">
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
@@ -673,8 +673,8 @@ export function FleetClient({ initialFleet }: { initialFleet: FleetResponse }) {
             </button>
           </div>
 
-          <div className="space-y-5 lg:col-span-7">
-            <div className="grid grid-cols-3 gap-3">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="hud-panel p-4">
                 <div className="font-mono text-[10px] uppercase text-neutral-500 dark:text-slate-400">
                   {t.fleet.deltaV}

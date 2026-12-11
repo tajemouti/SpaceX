@@ -10,8 +10,8 @@ export function Footer() {
   const t = getDictionary(locale);
 
   return (
-    <footer className="mt-16 border-t border-black/10 bg-[#F7F7F5]/90 py-8 dark:border-white/10 dark:bg-[#04060A]/92">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+    <footer className="mt-16 w-full max-w-full border-t border-black/10 bg-[#F7F7F5]/90 py-8 dark:border-white/10 dark:bg-[#04060A]/92">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
         <div className="space-y-1">
           <p className="font-mono text-xs font-semibold tracking-wider text-[#111318] dark:text-slate-100">
             {t.footer.builtBy}

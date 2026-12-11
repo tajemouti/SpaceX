@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Orbitron, Space_Grotesk } from "next/font/google";
 import { AiFlightDirectorDrawer } from "@/components/AiFlightDirectorDrawer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
@@ -8,25 +7,6 @@ import { OrbitalAtmosphere } from "@/components/OrbitalAtmosphere";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { OrbitalProvider } from "@/context/OrbitalContext";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-orbitron",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: [
@@ -61,17 +41,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${spaceGrotesk.variable} ${orbitron.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className="telemetry-grid antialiased selection:bg-orange-500/30">
         <OrbitalProvider>
           <OrbitalAtmosphere />
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
             <Navbar />
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
+            <main className="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6 sm:px-6 lg:py-8">
               {children}
             </main>
             <Footer />

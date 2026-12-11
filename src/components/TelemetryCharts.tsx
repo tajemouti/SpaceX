@@ -16,7 +16,7 @@ import type { RocketSpec, YearlyCadence } from "@/types/spacex";
 
 export function LaunchCadenceChart({ data }: { data: YearlyCadence[] }) {
   return (
-    <div className="h-72 w-full">
+    <div className="h-72 w-full min-w-0 max-w-full overflow-hidden">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" />
@@ -91,7 +91,7 @@ export function PayloadComparisonChart({ rockets }: { rockets: RocketSpec[] }) {
     }));
 
   return (
-    <div className="h-72 w-full">
+    <div className="h-72 w-full min-w-0 max-w-full overflow-hidden">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" />

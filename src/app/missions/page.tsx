@@ -150,7 +150,7 @@ export default function MissionsPage() {
           return (
             <article
               key={mission.id}
-              className="hud-panel flex flex-col justify-between p-5"
+              className="hud-panel flex min-w-0 flex-col justify-between p-5"
             >
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-2">

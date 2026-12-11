@@ -202,7 +202,7 @@ export default function ManifestPage() {
               </div>
             </div>
 
-            <div className="no-print flex items-center gap-2">
+            <div className="no-print flex w-full flex-wrap items-center gap-2 sm:w-auto">
               <label
                 htmlFor="callsign-input"
                 className="font-mono text-[10px] uppercase tracking-wider text-slate-400"
@@ -214,13 +214,13 @@ export default function ManifestPage() {
                 type="text"
                 value={commanderCallsign}
                 onChange={(e) => setCommanderCallsign(e.target.value)}
-                className="rounded-lg border border-orange-400/35 bg-white/10 px-3 py-1.5 font-mono text-xs font-bold uppercase text-white focus:border-orange-400 focus:outline-none"
+                className="w-full min-w-0 rounded-lg border border-orange-400/35 bg-white/10 px-3 py-1.5 font-mono text-xs font-bold uppercase text-white focus:border-orange-400 focus:outline-none sm:w-44"
               />
             </div>
           </div>
 
           <div className="grid gap-6 md:grid-cols-12">
-            <div className="space-y-4 md:col-span-8">
+            <div className="min-w-0 space-y-4 md:col-span-8">
               <div>
                 <div className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
                   COMMANDER / PASSENGER
@@ -267,7 +267,7 @@ export default function ManifestPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-orange-400/25 bg-black/55 p-4 backdrop-blur md:col-span-4">
+            <div className="flex min-w-0 flex-col justify-between rounded-xl border border-orange-400/25 bg-black/55 p-4 backdrop-blur md:col-span-4">
               <div className="flex items-center justify-between font-mono text-[10px] text-orange-300">
                 <span>FLIGHT CLEARANCE</span>
                 <span className="text-emerald-400">GO FOR ORBIT</span>

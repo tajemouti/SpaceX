@@ -118,7 +118,7 @@ export function PwaInstallButton() {
         <div
           role="dialog"
           aria-label={copy.title}
-          className="absolute bottom-full right-0 z-50 mb-2 w-72 rounded-xl border border-orange-500/40 bg-white p-3.5 text-left shadow-2xl dark:bg-[#0B0F15]"
+          className="absolute bottom-full left-1/2 z-50 mb-2 w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-orange-500/40 bg-white p-3.5 text-left shadow-2xl sm:left-auto sm:right-0 sm:translate-x-0 dark:bg-[#0B0F15]"
         >
           <div className="flex items-center justify-between gap-2 border-b border-black/10 pb-2 dark:border-white/10">
             <span className="flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-wider text-orange-600 dark:text-orange-400">

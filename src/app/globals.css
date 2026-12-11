@@ -1,8 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --font-space-grotesk: "Space Grotesk";
+  --font-orbitron: "Orbitron";
+  --font-jetbrains-mono: "JetBrains Mono";
   --bg-canvas: #f7f7f5;
   --bg-surface: rgba(255, 255, 255, 0.9);
   --bg-elevated: #efefec;
@@ -33,6 +37,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
@@ -40,7 +46,9 @@
     color: var(--text-primary);
     font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   .font-mono {
@@ -61,6 +69,8 @@
 
 .hud-panel {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 0.75rem;

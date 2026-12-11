@@ -496,7 +496,7 @@ export default function SimulatorPage() {
 
       {/* 2D Flight Trajectory Arc + Mission Event Log */}
       <section className="grid gap-6 lg:grid-cols-12">
-        <div className="hud-panel p-5 lg:col-span-8">
+        <div className="hud-panel min-w-0 p-5 lg:col-span-8">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
@@ -662,7 +662,7 @@ export default function SimulatorPage() {
         </div>
 
         {/* Mission Event Log */}
-        <div className="hud-panel p-5 lg:col-span-4">
+        <div className="hud-panel min-w-0 p-5 lg:col-span-4">
           <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-orange-600 dark:text-orange-400">
             FLIGHT TIMELINE
           </div>

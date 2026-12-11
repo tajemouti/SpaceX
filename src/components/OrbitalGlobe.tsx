@@ -125,10 +125,10 @@ export function OrbitalGlobe({
         )}
       </div>
 
-      <div className="relative mx-auto my-3 flex aspect-square w-full max-w-[360px] items-center justify-center">
+      <div className="relative mx-auto my-3 flex aspect-square w-full max-w-[min(360px,100%)] items-center justify-center overflow-hidden">
         <canvas
           ref={canvasRef}
-          className="h-full w-full cursor-grab active:cursor-grabbing"
+          className="h-full w-full max-w-full cursor-grab active:cursor-grabbing"
           style={{ contain: "layout paint size" }}
           aria-label="3D Interactive Orbital Telemetry Globe"
         />
@@ -136,8 +136,8 @@ export function OrbitalGlobe({
 
       {/* Live ISS Telemetry Strip (Ion Blue strictly for ISS/orbital path indicators) */}
       {iss && (
-        <div className="mb-3 grid grid-cols-4 gap-2 rounded-lg border border-black/10 bg-black/[0.02] p-2.5 font-mono text-[11px] dark:border-white/10 dark:bg-white/[0.03]">
-          <div>
+        <div className="mb-3 grid grid-cols-2 gap-2 rounded-lg border border-black/10 bg-black/[0.02] p-2.5 font-mono text-[11px] sm:grid-cols-4 dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="min-w-0">
             <div className="text-[9px] uppercase text-neutral-500 dark:text-slate-400">
               ISS ALT
             </div>
